@@ -3,25 +3,104 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base palette */
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --border-color: #e2e4e8;
+  --text-primary: #1a1d23;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+
+  /* Accent - overridden by user selection via localStorage */
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+
+  /* Severity - FIXED, never follow accent */
+  --severity-critical: #dc2626;
+  --severity-critical-light: #fef2f2;
+  --severity-watch: #d97706;
+  --severity-watch-light: #fffbeb;
+  --severity-info: #6b7280;
+  --severity-info-light: #f3f4f6;
+
+  /* Layout tokens */
+  --max-width: 1100px;
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Severity left-border utility */
+.severity-bar-critical {
+  border-left: 4px solid var(--severity-critical);
+}
+
+.severity-bar-watch {
+  border-left: 4px solid var(--severity-watch);
+}
+
+.severity-bar-informational {
+  border-left: 4px solid var(--severity-info);
+}
+
+/* Story card enter animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-enter {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toastIn 0.25s ease-out;
 }
